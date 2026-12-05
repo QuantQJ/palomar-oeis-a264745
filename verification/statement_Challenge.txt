@@ -1,0 +1,112 @@
+def OeisA264745.A : (n k : Nat) → Nat :=
+fun (n k : Nat) =>
+  Nat.fib
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+          (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) n
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+def OeisA264745.A001566 : Nat → Int :=
+fun (x : Nat) => @Nat.brecOn.{1} (fun (x : Nat) => Int) x OeisA264745.A001566._f
+def OeisA264745.rowGF : (n : Nat) → PowerSeries.{0} Int :=
+fun (n : Nat) =>
+  @PowerSeries.mk.{0} Int fun (k : Nat) =>
+    @ite.{1} Int (@Eq.{1} Nat k (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+      (instDecidableEqNat k (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0))) (@Nat.cast.{0} Int instNatCastInt (OeisA264745.A n k))
+OeisA264745.row_gf : ∀ (n : Nat)
+  (hn : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) n),
+  @Eq.{1} (PowerSeries.{0} Int)
+    (@HMul.hMul.{0, 0, 0} (PowerSeries.{0} Int) (PowerSeries.{0} Int) (PowerSeries.{0} Int)
+      (@instHMul.{0} (PowerSeries.{0} Int) (@MvPowerSeries.instMul.{0, 0} Unit Int Int.instSemiring))
+      (OeisA264745.rowGF n)
+      (@HAdd.hAdd.{0, 0, 0} (PowerSeries.{0} Int) (PowerSeries.{0} Int) (PowerSeries.{0} Int)
+        (@instHAdd.{0} (PowerSeries.{0} Int)
+          (@Distrib.toAdd.{0} (PowerSeries.{0} Int)
+            (@instDistribOfSemiring.{0} (PowerSeries.{0} Int)
+              (@MvPowerSeries.instSemiring.{0, 0} Unit Int Int.instSemiring))))
+        (@HSub.hSub.{0, 0, 0} (PowerSeries.{0} Int) (PowerSeries.{0} Int) (PowerSeries.{0} Int)
+          (@instHSub.{0} (PowerSeries.{0} Int)
+            (@SubNegMonoid.toSub.{0} (PowerSeries.{0} Int)
+              (@AddGroup.toSubNegMonoid.{0} (PowerSeries.{0} Int)
+                (@MvPowerSeries.instAddGroup.{0, 0} Unit Int Int.instAddGroup))))
+          (@OfNat.ofNat.{0} (PowerSeries.{0} Int) (nat_lit 1)
+            (@One.toOfNat1.{0} (PowerSeries.{0} Int) (@MvPowerSeries.instOne.{0, 0} Unit Int Int.instSemiring)))
+          (@HMul.hMul.{0, 0, 0} (PowerSeries.{0} Int) (PowerSeries.{0} Int) (PowerSeries.{0} Int)
+            (@instHMul.{0} (PowerSeries.{0} Int) (@MvPowerSeries.instMul.{0, 0} Unit Int Int.instSemiring))
+            (@DFunLike.coe.{1, 1, 1}
+              (@RingHom.{0, 0} Int (PowerSeries.{0} Int) (@Semiring.toNonAssocSemiring.{0} Int Int.instSemiring)
+                (@Semiring.toNonAssocSemiring.{0} (PowerSeries.{0} Int)
+                  (@MvPowerSeries.instSemiring.{0, 0} Unit Int Int.instSemiring)))
+              Int (fun (x : Int) => PowerSeries.{0} Int)
+              (@RingHom.instFunLike.{0, 0} Int (PowerSeries.{0} Int)
+                (@Semiring.toNonAssocSemiring.{0} Int Int.instSemiring)
+                (@Semiring.toNonAssocSemiring.{0} (PowerSeries.{0} Int)
+                  (@MvPowerSeries.instSemiring.{0, 0} Unit Int Int.instSemiring)))
+              (@PowerSeries.C.{0} Int Int.instSemiring)
+              (OeisA264745.A001566
+                (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) n
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+            (@PowerSeries.X.{0} Int Int.instSemiring)))
+        (@HPow.hPow.{0, 0, 0} (PowerSeries.{0} Int) Nat (PowerSeries.{0} Int)
+          (@instHPow.{0, 0} (PowerSeries.{0} Int) Nat
+            (@NPow.toPow.{0} (PowerSeries.{0} Int)
+              (@Monoid.toNPow.{0} (PowerSeries.{0} Int)
+                (@Semiring.toMonoid.{0} (PowerSeries.{0} Int)
+                  (@MvPowerSeries.instSemiring.{0, 0} Unit Int Int.instSemiring)))))
+          (@PowerSeries.X.{0} Int Int.instSemiring) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+    (@HMul.hMul.{0, 0, 0} (PowerSeries.{0} Int) (PowerSeries.{0} Int) (PowerSeries.{0} Int)
+      (@instHMul.{0} (PowerSeries.{0} Int) (@MvPowerSeries.instMul.{0, 0} Unit Int Int.instSemiring))
+      (@PowerSeries.X.{0} Int Int.instSemiring)
+      (@HSub.hSub.{0, 0, 0} (PowerSeries.{0} Int) (PowerSeries.{0} Int) (PowerSeries.{0} Int)
+        (@instHSub.{0} (PowerSeries.{0} Int)
+          (@SubNegMonoid.toSub.{0} (PowerSeries.{0} Int)
+            (@AddGroup.toSubNegMonoid.{0} (PowerSeries.{0} Int)
+              (@MvPowerSeries.instAddGroup.{0, 0} Unit Int Int.instAddGroup))))
+        (@DFunLike.coe.{1, 1, 1}
+          (@RingHom.{0, 0} Int (PowerSeries.{0} Int) (@Semiring.toNonAssocSemiring.{0} Int Int.instSemiring)
+            (@Semiring.toNonAssocSemiring.{0} (PowerSeries.{0} Int)
+              (@MvPowerSeries.instSemiring.{0, 0} Unit Int Int.instSemiring)))
+          Int (fun (x : Int) => PowerSeries.{0} Int)
+          (@RingHom.instFunLike.{0, 0} Int (PowerSeries.{0} Int) (@Semiring.toNonAssocSemiring.{0} Int Int.instSemiring)
+            (@Semiring.toNonAssocSemiring.{0} (PowerSeries.{0} Int)
+              (@MvPowerSeries.instSemiring.{0, 0} Unit Int Int.instSemiring)))
+          (@PowerSeries.C.{0} Int Int.instSemiring)
+          (@Nat.cast.{0} Int instNatCastInt
+            (Nat.fib
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                  (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                  (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) n
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+        (@HMul.hMul.{0, 0, 0} (PowerSeries.{0} Int) (PowerSeries.{0} Int) (PowerSeries.{0} Int)
+          (@instHMul.{0} (PowerSeries.{0} Int) (@MvPowerSeries.instMul.{0, 0} Unit Int Int.instSemiring))
+          (@DFunLike.coe.{1, 1, 1}
+            (@RingHom.{0, 0} Int (PowerSeries.{0} Int) (@Semiring.toNonAssocSemiring.{0} Int Int.instSemiring)
+              (@Semiring.toNonAssocSemiring.{0} (PowerSeries.{0} Int)
+                (@MvPowerSeries.instSemiring.{0, 0} Unit Int Int.instSemiring)))
+            Int (fun (x : Int) => PowerSeries.{0} Int)
+            (@RingHom.instFunLike.{0, 0} Int (PowerSeries.{0} Int)
+              (@Semiring.toNonAssocSemiring.{0} Int Int.instSemiring)
+              (@Semiring.toNonAssocSemiring.{0} (PowerSeries.{0} Int)
+                (@MvPowerSeries.instSemiring.{0, 0} Unit Int Int.instSemiring)))
+            (@PowerSeries.C.{0} Int Int.instSemiring)
+            (@Nat.cast.{0} Int instNatCastInt
+              (Nat.fib
+                (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+                  (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                    (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                    (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) n
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+          (@PowerSeries.X.{0} Int Int.instSemiring))))

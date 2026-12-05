@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A264745: generating function of row n of the array Fibonacci(2^(n-1)(2k-1)+1), with A001566(n-1) in the denominator"
+  description: >-
+    OEIS A264745 is the array A(n,k) = Fibonacci(2^(n-1)*(2k-1) + 1), n, k >= 1. The
+    entry conjectures the generating function of row n to be x*(F(2^(n-1)+1) -
+    F(2^(n-1)-1)*x)/(1 - A001566(n)*x + x^2), where A001566(0) = 3 and A001566(m) =
+    A001566(m-1)^2 - 2. With A001566(n) as printed the formula is false for n = 1. The
+    formalization proves the formula with A001566(n-1) in place of A001566(n), for every
+    n >= 1, as an identity of formal power series with integer coefficients and with the
+    denominator cleared: (Sum_{k>=1} A(n,k) x^k) * (1 - A001566(n-1)*x + x^2) =
+    x*(F(2^(n-1)+1) - F(2^(n-1)-1)*x). That the printed form fails for n = 1 was proved
+    in Lean earlier by another person (see related_formalizations); the corrected
+    identity is the subject of this entry.
+  authors:
+    - "James Campbell Ross Stuart Kerr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "James Campbell Ross Stuart Kerr"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B39", "05A15"]
+
+sources:
+  - title: "OEIS A264745: Rectangular array A read by upward antidiagonals in which the entry in row n and column k is defined by A(n,k) = Fibonacci(2^(n-1)*(2*k-1) + 1), n,k >= 1 (sequence, and the conjectured g.f. in its formula section)"
+    authors:
+      - "L. Edson Jeffery"
+    contributors:
+      - name: "L. Edson Jeffery"
+        role: "problem-proposer"
+    id: "https://oeis.org/A264745"
+    type: "other"
+    location: "https://oeis.org/A264745, formula section, line \"Conjectured g.f. for row n\""
+    relationship: "adapts"
+    note: >-
+      Type: OEIS entry. The entry states, without proof and without a signature (the
+      entry is by L. Edson Jeffery, Nov 23 2015): "Conjectured g.f. for row n:
+      x*(A000045(2^(n-1)+1) - A000045(2^(n-1)-1)*x)/(1 - A001566(n)*x + x^2), n >= 1."
+      (read on 2026-12-05). The Lean theorem has A001566(n-1) where the entry prints
+      A001566(n), which is why the relationship is "adapts"; with A001566(n) the
+      formula is false for n = 1. The proof is the Lean proof in this repository.
+
+related_formalizations:
+  - id: "https://github.com/QuantQJ/oeis-proofs/tree/68a3540e7bf787f7332b67f20e4e9f3a7b86cc0a/lean-verified"
+    relationship: "adapts"
+    note: >-
+      Source of the proof, by the same author. OeisA264745/Proof.lean is
+      lean-verified/Proofs/A264745.lean of that repository at the commit linked,
+      ported to Lean's module system with no change to statements or proofs
+      (PORTING.md). A short written argument by the author (F(m+d) = L(d)*F(m) -
+      F(m-d) for even d, with d = 2^n) is the item "A264745 (formula)" of comments.md
+      in that repository. It is not a comment of the OEIS entry.
+  - id: "https://lefttosolve.com/p/oeis-a264745"
+    relationship: "independent"
+    note: >-
+      Lean proof that the formula as printed in the entry, with A001566(n), is false
+      (credited on that page to agchua, 2026-11-28; pull request 22999 of
+      lefttosolve2/open-math-agents; the Lean statement refuted there is the printed
+      identity for all n >= 1, over the rational numbers). The review text of that
+      page says that the generating function with A001566(n-1) holds; that corrected
+      identity is not a Lean theorem there. Earlier than this repository. What is
+      added here is the Lean proof of the corrected identity for every n >= 1.
+      Verify.lean of this repository also contains a proof that the printed form fails
+      for n = 1 (Statements.A264745.PrintedFormFails); it is the same fact as the
+      earlier result and is not a compared declaration. Not compiled or compared in
+      Lean here.
+
+status:
+  scope: >-
+    One theorem, for all n >= 1: the generating function of row n with A001566(n-1) in
+    the denominator, denominators cleared, over the integers. The other formula lines of
+    the entry are not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: "OeisA264745.row_gf"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex (model version not recorded)", "Claude (via Claude Code)"]
+      framework: "n/a"
+      tool_setup: "AI coding agents working in a local Lean 4 / Mathlib checkout, directed by the author; the port to Lean's module system and the Challenge/Solution packaging were also done by an AI coding agent"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    A mix of human direction and AI agents. The Lean proof was written by AI
+    coding agents and compiled locally. No written proof of this statement is
+    an approved comment of the OEIS entry.
+
+fidelity:
+  divergences: >-
+    (1) The entry prints A001566(n) in the denominator; the Lean statement has
+    A001566(n-1). With A001566(n) the identity is false for n = 1 (row 1 is 1, 3, 8, 21,
+    ... with generating function x/(1 - 3x + x^2), and A001566(1) = 7). (2) The entry
+    writes a quotient; the Lean statement is the identity with the denominator cleared,
+    in the ring of formal power series over the integers. The quotient form over the
+    rational numbers is the theorem A264745.row_gf_rat of the proof module and is not a
+    compared declaration. (3) n - 1, 2k - 1 and 2^(n-1) - 1 are natural-number
+    subtractions, used only for n >= 1 and k >= 1. (4) A001566 is defined by its name
+    line, a(0) = 3, a(n) = a(n-1)^2 - 2; the array by its name line with Mathlib's
+    Nat.fib.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    No written proof of these statements has been reviewed or approved by OEIS editors.
+    The Lean statements have not been reviewed by a third party. Mechanical checks by
+    the author's tools are recorded in verification/: full build, axioms of the
+    theorems, keyword search, check of the port, and comparison of the elaborated
+    Challenge and Solution statements. Comparator was not run locally.
+
+alignment:
+  namespace: "OeisA264745"
+  statements:
+    - source: "OEIS A264745, formula section, conjectured g.f. for row n (with A001566(n-1) in place of A001566(n))"
+      lean: "OeisA264745.row_gf"
+      module: "Solution"
+      status: "proved"
+      note: "A001566(n-1) instead of the printed A001566(n); denominator cleared; see fidelity.divergences."
+
+acknowledgements: "Mathlib; the OEIS and its editors; L. Edson Jeffery for the sequence and the conjectured generating function; agchua for the earlier Lean proof that the printed form fails."

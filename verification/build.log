@@ -1,0 +1,17 @@
+⚠ [9047/9057] Built Challenge (17s)
+warning: Challenge.lean:60:8: declaration uses `sorry`
+✔ [9049/9057] Built Statements (18s)
+ℹ [9051/9057] Built OeisA264745.Proof (18s)
+info: OeisA264745/Proof.lean:237:0: 'A264745.row_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA264745/Proof.lean:238:0: 'A264745.row_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA264745/Proof.lean:239:0: 'A264745.row_gf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA264745/Proof.lean:240:0: 'A264745.row_gf_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA264745/Proof.lean:241:0: 'A264745.printed_form_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9052/9057] Built OeisA264745 (5.3s)
+✔ [9054/9057] Built Solution (5.4s)
+ℹ [9056/9057] Built Verify (4.9s)
+info: Verify.lean:56:0: 'Verify.A264745_rowGF' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:57:0: 'Verify.A264745_printedFormFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:58:0: 'Verify.solution_row_gf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:59:0: 'OeisA264745.row_gf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9057 jobs).
